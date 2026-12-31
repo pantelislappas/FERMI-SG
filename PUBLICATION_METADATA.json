@@ -1,0 +1,28 @@
+{
+  "title": "FERMI-Inspired Synthetic Social Graph Dataset for Network Modelling and Benchmarking (FERMI-SG)",
+  "software_title": "FERMI-SG: Synthetic Social Graph Generator and Benchmark Tools",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "given_names": "Pantelis Z.",
+      "family_names": "Lappas",
+      "orcid": "https://orcid.org/0000-0002-1959-684X",
+      "affiliation": "IDEAL Research Laboratory, Department of Statistics and Actuarial-Financial Mathematics, University of the Aegean, 83200 Samos, Greece; NetCompany SouthEast Europe and EU Institutions, L-1253 Luxembourg City, Luxembourg"
+    },
+    {
+      "given_names": "Spyridon",
+      "family_names": "Evangelatos",
+      "orcid": "https://orcid.org/0000-0001-9119-1751",
+      "affiliation": "NetCompany SouthEast Europe and EU Institutions, L-1253 Luxembourg City, Luxembourg"
+    }
+  ],
+  "copyright_holder": "Pantelis Z. Lappas",
+  "copyright_year": 2026,
+  "dataset_license": "CC-BY-4.0",
+  "software_license": "MIT",
+  "github_repository_url": "https://github.com/pantelislappas/FERMI-SG",
+  "dataset_doi": "10.5281/zenodo.25818015",
+  "software_doi": "",
+  "funding_acknowledgement": "The authors acknowledge the research activities conducted within the FERMI (Fake nEws Risk MItigator) project, funded by the European Union's Horizon Europe research and innovation programme under grant agreement No. 101073980, which provided the foundation for the development of the FERMI-SG dataset.",
+  "publication_metadata_confirmed": true
+}

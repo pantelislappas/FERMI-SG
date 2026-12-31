@@ -1,0 +1,17 @@
+{
+  "seed": 2026,
+  "n_posts": 603,
+  "n_accounts": 400,
+  "n_cascades": 1,
+  "year": 2025,
+  "bot_prevalence": 0.30,
+  "interaction_probabilities": {"RETWEETS": 0.64, "QUOTES": 0.33, "REPLIES": 0.03},
+  "sentiment_probabilities": [0.35, 0.40, 0.25],
+  "sentiment_correct_probability": 0.82,
+  "attachment_exponent": 1.15,
+  "recency_scale_posts": 75.0,
+  "pagerank_damping": 0.85,
+  "pagerank_tolerance": 1e-12,
+  "pagerank_max_iterations": 1000,
+  "model_training_accounts": 3500
+}

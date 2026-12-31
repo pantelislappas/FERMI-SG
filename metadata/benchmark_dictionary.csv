@@ -1,0 +1,41 @@
+task_or_file,field,definition
+community_detection,adjusted_rand_index,Chance-adjusted partition agreement; arbitrary label permutations do not affect it
+community_detection,normalized_mutual_information,Normalized mutual information of predicted and synthetic true group membership; not chance-adjusted
+community_detection,eligible_accounts,Observed authors with at least one non-self interaction
+community_detection,coverage,Eligible authors divided by observed authors
+community_detection,active_weak_components,Connected components on eligible undirected adjacency
+community_predictions.csv,eligible,1 if included in community clustering; 0 if observed isolate
+community_predictions.csv,true_community,Latent synthetic account community used only for evaluation
+community_predictions.csv,random_balanced,Predicted cluster ID in balanced random assignment
+community_predictions.csv,spectral_unweighted,Predicted cluster ID from binary adjacency
+community_predictions.csv,spectral_weighted,Predicted cluster ID from weighted adjacency
+temporal_parent_prediction,mrr,Mean expected reciprocal rank over scored queries
+temporal_parent_prediction,hits_at_1,Mean probability true parent ranks first under uniform tie-breaking
+temporal_parent_prediction,hits_at_5,Mean probability true parent ranks within top five under uniform tie-breaking
+temporal_parent_prediction,scored_queries,Test nonroots with at least two earlier posts in their known cascade
+temporal_parent_prediction,roots_excluded,Test events with no parent
+temporal_parent_prediction,forced_queries_excluded,Test nonroots with exactly one eligible historical parent candidate
+temporal_parent_prediction,mean_candidates_scored,Mean full candidate-set size over scored queries
+parent_queries.csv,event_index,Zero-based strictly chronological event order
+parent_queries.csv,post_id,Source post ID for test event
+parent_queries.csv,cascade_id,Known synthetic primary cascade at query
+parent_queries.csv,true_parent_id,Evaluated primary parent ID; empty for roots
+parent_queries.csv,candidate_count,Earlier posts in same primary cascade
+parent_queries.csv,status,root or forced or scored
+parent_rankings.csv,rank_min,Best rank among tied scores
+parent_rankings.csv,rank_max,Worst rank among tied scores
+parent_rankings.csv,mrr,Expected reciprocal rank under uniform tie-breaking for one query
+parent_rankings.csv,hits_at_1,Expected hit at rank one for one query
+parent_rankings.csv,hits_at_5,Expected hit within five for one query
+future_primary_reach,spearman_rho,Rank correlation between prefix-only score and future primary-descendant count; null if undefined
+future_primary_reach,ndcg_at_k,Tie-aware normalized discounted cumulative gain at top k; relevance is future primary-descendant count
+future_primary_reach,top_k,Ceiling of historical post count multiplied by top_fraction
+future_reach.csv,future_primary_descendants,Number of later strict primary descendants at or after cutoff; evaluation label only
+future_reach.csv,historical_primary_children,Direct primary children observed before cutoff
+future_reach.csv,historical_primary_descendants,Strict descendants observed before cutoff
+future_reach.csv,historical_pagerank,Standard directed PageRank on prefix edges only
+future_reach.csv,most_recent,Historical event index
+future_reach.csv,uniform,Constant baseline score
+benchmark_metrics.csv,n,Eligible sample count for the run-level task metric
+benchmark_summary.csv,n,Number of non-null seed-level metric observations included in summary
+benchmark_summary.csv,sd,Sample SD across valid seed-level metrics; null when fewer than two observations

@@ -1,0 +1,21 @@
+file,field,type,definition
+synthetic_accounts.csv,community_id,string,Synthetic account community membership assigned in balanced random permutation
+synthetic_post_truth.csv,event_index,integer,Zero-based event order; every referenced post has a smaller event index
+synthetic_post_truth.csv,community_id,string,Community membership inherited from the synthetic author
+synthetic_post_truth.csv,primary_parent_id,foreign key,Primary referenced post identifier; blank for seed
+nodes.csv,depth,integer,Primary cascade path length from seed; not shortest path in the full DAG
+edge_roles.csv,edge_id,foreign key,Corresponding edges.csv id
+edge_roles.csv,role,category,Primary cascade relationship or secondary generic post reference
+edge_roles.csv,scope,category,Within-cascade or cross-cascade relative to primary cascade membership
+cascade_summary.csv,cascade_id,string,Primary cascade identifier
+cascade_summary.csv,root_id,foreign key,Seed post identifier
+cascade_summary.csv,posts,integer,Posts belonging to the primary cascade
+cascade_summary.csv,primary_edges,integer,Primary relationships originating in the cascade
+cascade_summary.csv,secondary_edges,integer,Secondary relationships originating in the cascade
+cascade_summary.csv,cross_cascade_edges,integer,Secondary relationships originating in the cascade and targeting another
+cascade_summary.csv,maximum_depth,integer,Longest primary cascade path
+cascade_summary.csv,duration_minutes,number,Difference between final and seed simulated event times
+account_interactions.csv,start_account_id,foreign key,Author of referencing post
+account_interactions.csv,end_account_id,foreign key,Author of referenced post
+account_interactions.csv,label,category,Post-level relationship type
+account_interactions.csv,interaction_count,integer,Number of post edges collapsed into this ordered account pair and type; self interactions retained

@@ -1,0 +1,47 @@
+file,field,type,origin,definition
+nodes.csv,id,string,Generated,"Unique synthetic post identifier, not an X ID."
+nodes.csv,influenceScore,"number [0,1]",Computed,"Min-max scaled, likes-adjusted directed PageRank; zero when all adjusted scores equal."
+nodes.csv,like_count,nonnegative integer,Simulated,Synthetic likes count sampled from a Poisson distribution with latent popularity.
+nodes.csv,user_created_at,year string,Simulated,Coarse account creation year approximated from synthetic account age.
+nodes.csv,botClassify,integer 0/1,Computed (synthetic MLP),0=predicted bot account; 1=predicted human account. Not ground truth.
+nodes.csv,reply_count,nonnegative integer,Computed,"Captured incoming REPLIES edge count, not a platform-wide total."
+nodes.csv,retweet_count,nonnegative integer,Computed,"Captured incoming RETWEETS edge count, not a platform-wide total."
+nodes.csv,impression_count,nonnegative integer,Simulated,"Synthetic impressions sampled from latent popularity, plus likes and captured interactions."
+nodes.csv,tweet_count,nonnegative integer,Simulated,Approximate historical account posting count from simulated age and rate.
+nodes.csv,tweet_created_at,year string,Simulated,Scenario calendar year; detailed relative simulation clock in synthetic_post_truth.csv.
+nodes.csv,depth,nonnegative integer,Computed,Number of parent links from this post to its cascade seed; root=0.
+nodes.csv,edit_history_count,integer 1 or 2,Simulated,Illustrative number of edit-history entries.
+nodes.csv,lang,string category,Simulated,"Synthetic post language, en/es/fr/de/other."
+nodes.csv,quote_count,nonnegative integer,Computed,"Captured incoming QUOTES edge count, not a platform-wide total."
+nodes.csv,country,string category,Simulated,Synthetic country code assigned to post; empty means unspecified.
+nodes.csv,prediction_class,integer 0/1/2,Simulated prediction,0=negative; 1=neutral; 2=positive. May differ from synthetic ground truth.
+nodes.csv,prediction_label,string category,Simulated prediction,Text representation of prediction_class.
+nodes.csv,prediction_probability,"number [0,1]",Simulated prediction,Beta-derived illustrative confidence. Not a calibrated NLP probability.
+edges.csv,id,string,Generated,Unique synthetic relationship identifier.
+edges.csv,label,category,Generated,"RETWEETS, QUOTES or REPLIES."
+edges.csv,start_id,foreign key,Generated,Referencing post ID.
+edges.csv,end_id,foreign key,Generated,Referenced parent post ID.
+synthetic_post_truth.csv,post_id,foreign key,Generated,Post identifier.
+synthetic_post_truth.csv,account_id,foreign key,Generated,Synthetic author identifier.
+synthetic_post_truth.csv,cascade_id,string,Generated,Synthetic cascade identifier.
+synthetic_post_truth.csv,elapsed_minutes,number,Generated,"Relative simulation clock, not observed timestamp."
+synthetic_post_truth.csv,true_sentiment_class,integer,Generated,"Latent scenario sentiment; 0 negative, 1 neutral, 2 positive."
+synthetic_post_truth.csv,true_sentiment_label,string,Generated,Text label corresponding to latent sentiment.
+synthetic_accounts.csv,account_id,string,Synthetic/Computed,Synthetic author identifier.
+synthetic_accounts.csv,true_bot,integer,Synthetic/Computed,Latent bot status: 1=bot; 0=human.
+synthetic_accounts.csv,description_present,integer,Synthetic/Computed,Binary synthetic description availability.
+synthetic_accounts.csv,followers_count,integer,Synthetic/Computed,Synthetic follower count.
+synthetic_accounts.csv,following_count,integer,Synthetic/Computed,Synthetic following count.
+synthetic_accounts.csv,geo_enabled,integer,Synthetic/Computed,Binary synthetic geo-enabled status.
+synthetic_accounts.csv,language_present,integer,Synthetic/Computed,Binary synthetic language availability.
+synthetic_accounts.csv,location_present,integer,Synthetic/Computed,Binary synthetic location availability.
+synthetic_accounts.csv,average_posts_per_day,number,Synthetic/Computed,Synthetic account posting rate.
+synthetic_accounts.csv,account_age_days,integer,Synthetic/Computed,Synthetic account age in days.
+synthetic_accounts.csv,tweet_count,integer,Synthetic/Computed,Simulated historical posting count.
+synthetic_accounts.csv,user_created_at,string,Synthetic/Computed,Coarse synthetic account creation year.
+synthetic_accounts.csv,bot_probability,number,Synthetic/Computed,MLP estimated probability of synthetic bot class.
+synthetic_accounts.csv,predicted_bot,integer,Synthetic/Computed,"MLP predicted class, 1=bot; 0=human."
+influence_diagnostics.csv,post_id,string,Computed,Post identifier.
+influence_diagnostics.csv,pagerank,number,Computed,"Standard directed PageRank, sums to 1."
+influence_diagnostics.csv,likes_adjusted_score,number,Computed,PageRank multiplied by 1+ln(1+likes).
+influence_diagnostics.csv,influenceScore,number,Computed,Min-max normalized adjusted score.

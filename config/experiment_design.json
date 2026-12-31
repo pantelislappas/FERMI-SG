@@ -1,0 +1,9 @@
+{
+  "design_version": 1,
+  "seeds": [2026, 2027, 2028, 2029, 2030],
+  "sizes": [
+    {"name": "small", "n_posts": 1200, "n_accounts": 700, "n_cascades": 12, "recency_scale_posts": 75.0},
+    {"name": "medium", "n_posts": 6000, "n_accounts": 3500, "n_cascades": 60, "recency_scale_posts": 375.0},
+    {"name": "large", "n_posts": 12000, "n_accounts": 7000, "n_cascades": 120, "recency_scale_posts": 750.0}
+  ]
+}

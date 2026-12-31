@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this resource using the metadata below."
+title: "FERMI-SG: Synthetic Social Graph Generator and Benchmark Tools"
+type: software
+version: "0.1.0"
+license: "MIT"
+authors:
+  - family-names: "Lappas"
+    given-names: "Pantelis Z."
+    orcid: "https://orcid.org/0000-0002-1959-684X"
+    affiliation: "IDEAL Research Laboratory, Department of Statistics and Actuarial-Financial Mathematics, University of the Aegean, 83200 Samos, Greece; NetCompany SouthEast Europe and EU Institutions, L-1253 Luxembourg City, Luxembourg"
+  - family-names: "Evangelatos"
+    given-names: "Spyridon"
+    orcid: "https://orcid.org/0000-0001-9119-1751"
+    affiliation: "NetCompany SouthEast Europe and EU Institutions, L-1253 Luxembourg City, Luxembourg"
+repository-code: "https://github.com/pantelislappas/FERMI-SG"

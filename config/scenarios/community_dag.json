@@ -1,0 +1,35 @@
+{
+  "seed": 2026,
+  "n_posts": 1200,
+  "n_accounts": 700,
+  "n_cascades": 12,
+  "year": 2025,
+  "bot_prevalence": 0.3,
+  "interaction_probabilities": {
+    "RETWEETS": 0.64,
+    "QUOTES": 0.33,
+    "REPLIES": 0.03
+  },
+  "sentiment_probabilities": [
+    0.35,
+    0.4,
+    0.25
+  ],
+  "sentiment_correct_probability": 0.82,
+  "attachment_exponent": 1.15,
+  "recency_scale_posts": 75.0,
+  "pagerank_damping": 0.85,
+  "pagerank_tolerance": 1e-12,
+  "pagerank_max_iterations": 1000,
+  "model_training_accounts": 3500,
+  "graph_model": {
+    "name": "community_dag",
+    "topology": "community",
+    "cascade_size_mode": "dirichlet",
+    "size_concentration": 1.5,
+    "community_count": 4,
+    "community_affinity": 8.0,
+    "secondary_probability": 0.35,
+    "secondary_cross_cascade_probability": 0.2
+  }
+}

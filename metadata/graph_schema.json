@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FERMI-SG synthetic prototype",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "dataset_type": {
+          "const": "synthetic"
+        },
+        "version": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "edge_direction": {
+          "type": "string"
+        },
+        "annotation_provenance": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_type",
+        "version",
+        "seed",
+        "edge_direction",
+        "annotation_provenance"
+      ],
+      "additionalProperties": false
+    },
+    "node_graph": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^p[0-9]{6,}$"
+              },
+              "labels": {
+                "const": [
+                  "Tweet"
+                ]
+              },
+              "properties": {
+                "type": "object",
+                "properties": {
+                  "influenceScore": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "like_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "user_created_at": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}$"
+                  },
+                  "botClassify": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "reply_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "retweet_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "impression_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "tweet_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "tweet_created_at": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}$"
+                  },
+                  "depth": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "edit_history_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "fr",
+                      "de",
+                      "other"
+                    ]
+                  },
+                  "quote_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "country": {
+                    "type": "string",
+                    "enum": [
+                      "",
+                      "GB",
+                      "US",
+                      "FR",
+                      "DE",
+                      "ES",
+                      "GR",
+                      "ZA"
+                    ]
+                  },
+                  "prediction_class": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  "prediction_label": {
+                    "type": "string",
+                    "enum": [
+                      "negative",
+                      "neutral",
+                      "positive"
+                    ]
+                  },
+                  "prediction_probability": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "influenceScore",
+                  "like_count",
+                  "user_created_at",
+                  "botClassify",
+                  "reply_count",
+                  "retweet_count",
+                  "impression_count",
+                  "tweet_count",
+                  "tweet_created_at",
+                  "depth",
+                  "edit_history_count",
+                  "lang",
+                  "quote_count",
+                  "country",
+                  "prediction_class",
+                  "prediction_label",
+                  "prediction_probability"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "labels",
+              "properties"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^e[0-9]{6,}$"
+              },
+              "label": {
+                "enum": [
+                  "RETWEETS",
+                  "QUOTES",
+                  "REPLIES"
+                ]
+              },
+              "start_id": {
+                "type": "string",
+                "pattern": "^p[0-9]{6,}$"
+              },
+              "end_id": {
+                "type": "string",
+                "pattern": "^p[0-9]{6,}$"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "start_id",
+              "end_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "nodes",
+        "rels"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "metadata",
+    "node_graph"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+file,field,definition
+community/features/accounts.csv,account_id,Eligible observed synthetic author ID; scoped to graph
+community/features/undirected_edges.csv,account_id_a,Lexicographically first author of unordered pair
+community/features/undirected_edges.csv,account_id_b,Lexicographically second author of unordered pair
+community/features/undirected_edges.csv,interaction_count,Number of post edges between authors irrespective of direction or type
+community/labels/communities.csv,account_id,Eligible account ID
+community/labels/communities.csv,true_community,Latent synthetic community label for evaluation only
+temporal_parent/features/initial_events.csv;temporal_parent/features/test_event_stream.csv;future_reach/features/historical_events.csv,post_id,Generated post ID scoped to graph
+temporal_parent/features/initial_events.csv;temporal_parent/features/test_event_stream.csv;future_reach/features/historical_events.csv,event_index,Zero-based chronological event index
+temporal_parent/features/initial_events.csv;temporal_parent/features/test_event_stream.csv;future_reach/features/historical_events.csv,elapsed_minutes,Simulated elapsed time in minutes
+temporal_parent/features/initial_events.csv;temporal_parent/features/test_event_stream.csv;future_reach/features/historical_events.csv,account_id,Synthetic author ID scoped to graph
+temporal_parent/features/initial_events.csv;temporal_parent/features/test_event_stream.csv;future_reach/features/historical_events.csv,cascade_id,Known synthetic primary cascade
+temporal_parent/features/initial_primary_edges.csv,start_id,Referencing historical post ID
+temporal_parent/features/initial_primary_edges.csv,end_id,Earlier referenced primary parent post ID
+temporal_parent/labels/test_primary_parents.csv,post_id,Source post ID for test event
+temporal_parent/labels/test_primary_parents.csv,event_index,Chronological test event index
+temporal_parent/labels/test_primary_parents.csv,true_parent_id,Evaluated primary parent ID; empty for root
+temporal_parent/labels/test_primary_parents.csv,candidate_count,Earlier posts in same primary cascade
+temporal_parent/labels/test_primary_parents.csv,status,root or forced or scored
+future_reach/features/historical_edges.csv,start_id,Referencing post observed before cutoff
+future_reach/features/historical_edges.csv,end_id,Earlier referenced post observed before cutoff
+future_reach/features/historical_edges.csv,label,Simulated relationship type
+future_reach/features/historical_edges.csv,role,primary or secondary
+future_reach/labels/future_descendants.csv,post_id,Historical post candidate
+future_reach/labels/future_descendants.csv,future_primary_descendants,Number of strictly future primary descendants; evaluation label only

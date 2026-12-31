@@ -1,0 +1,1 @@
+The fitted parameter file in models/ is distributed under CC BY 4.0, not MIT. See https://creativecommons.org/licenses/by/4.0/. The original fitted parameter JSON is preserved exactly; any historical internal-review wording inside it describes the fitting stage and is superseded by the confirmed release metadata.

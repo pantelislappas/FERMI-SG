@@ -1,0 +1,26 @@
+metric,unit,definition
+edges,count,All directed references
+primary_edges,count,Primary tree-backbone edges
+secondary_edges,count,Additional references
+cross_cascade_edges,count,References across distinct primary cascade memberships
+edges_per_post,ratio,Total directed edges divided by posts
+secondary_per_nonroot,ratio,Secondary edges divided by primary edges (non-root posts)
+cross_per_secondary,fraction,Cross-cascade edges divided by secondary edges; null for no secondary edges
+post_weak_components,count,Number of connected components after ignoring edge direction
+largest_weak_component_fraction,fraction,Posts in largest weak component divided by all posts
+maximum_primary_depth,count,Maximum root-path length on primary edges
+mean_primary_depth,count,Mean root-path length on primary edges
+max_in_degree,count,Largest incoming edge count among posts
+root_in_degree_share,fraction,Edges whose target is a primary cascade root divided by all edges
+within_community_edge_fraction,fraction,Edges whose source and target author communities match divided by all edges
+community_endpoint_baseline,fraction,Sum of products of directed source and target endpoint community proportions
+community_assortativity,coefficient,(Observed same-community edge fraction minus endpoint baseline) divided by (1 minus baseline); null if undefined
+max_cascade_size,count,Largest primary cascade by posts
+directed_density,fraction,Edges divided by N(N-1)
+observed_accounts,count,Distinct authors in post records
+observed_account_fraction,fraction,Observed accounts divided by full synthetic population
+typed_account_pairs,count,Distinct ordered account pairs and relationship types
+account_self_interaction_fraction,fraction,Post edges between posts of the same synthetic author divided by all edges
+generation_seconds,seconds,Full generation enrichment export and in-pipeline validation wall-clock duration excluding figures
+verification_seconds,seconds,Standalone verification wall-clock duration
+release_bytes,bytes,Total verified release files including manifest excluding figures
